@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智慧食安 · 数字食堂一体化平台</title>
+<meta name="description" content="面向学校、机关与企业食堂的智慧食安数字化平台：农残检测、食材溯源、留样管理、晨检自查、明厨亮灶与一卡通消费。">
+<style>
+  :root {
+    --ink: #14221a;
+    --muted: #5d6b62;
+    --paper: #f7f5ef;
+    --card: #ffffff;
+    --green: #146948;
+    --green-deep: #0d4a33;
+    --green-soft: #e6efe9;
+    --line: #dde4de;
+    --accent: #c8a25a;
+    --radius: 18px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+  /* 顶部导航 */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247,245,239,.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--green); position: relative;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; inset: 7px 8px 9px 8px;
+    border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+    transform: rotate(-45deg); border-radius: 1px;
+  }
+  nav.links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  nav.links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: #fff; padding: 9px 18px;
+    border-radius: 999px; font-size: 14px; font-weight: 600;
+  }
+  .nav-cta:hover { background: var(--green-deep); }
+
+  /* Hero */
+  .hero { padding: 88px 0 64px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; right: -180px; top: -120px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(20,105,72,.14), transparent 65%);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--green); font-weight: 600;
+    background: var(--green-soft); padding: 6px 14px; border-radius: 999px;
+  }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  h1 {
+    font-family: "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(36px, 5.2vw, 64px);
+    line-height: 1.18; letter-spacing: .01em;
+    margin: 22px 0 18px; max-width: 760px;
+  }
+  h1 em { font-style: normal; color: var(--green); }
+  .lede { font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); max-width: 620px; }
+  .hero-actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 26px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-deep); }
+  .btn-ghost { border: 1px solid var(--line); background: #fff; }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 64px; background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .stat { padding: 26px 28px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b {
+    display: block; font-family: "Songti SC", serif;
+    font-size: 34px; color: var(--green-deep); line-height: 1.1;
+  }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* 通用区块 */
+  section { padding: 84px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .section-tag { font-size: 13px; letter-spacing: .16em; color: var(--accent); font-weight: 700; }
+  h2 {
+    font-family: "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(28px, 3.4vw, 40px); line-height: 1.25; margin: 10px 0 0;
+  }
+  .section-desc { color: var(--muted); font-size: 15px; max-width: 460px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(20,34,26,.07); }
+  .icon {
+    width: 42px; height: 42px; border-radius: 12px; background: var(--green-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green); font-weight: 700; font-size: 17px; margin-bottom: 18px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* 流程 */
+  .flow {
+    background: var(--green-deep); color: #eaf3ee; border-radius: 26px;
+    padding: 54px 48px; display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 18px; position: relative; overflow: hidden;
+  }
+  .flow::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -140px; height: 280px;
+    background: radial-gradient(ellipse at center, rgba(200,162,90,.18), transparent 70%);
+  }
+  .flow-step { position: relative; z-index: 1; }
+  .flow-step b { display: block; font-size: 15px; margin-bottom: 6px; }
+  .flow-step span { font-size: 13px; color: #a8c4b6; }
+  .flow-step::before {
+    content: attr(data-step); display: block; font-size: 12px;
+    color: var(--accent); letter-spacing: .18em; margin-bottom: 12px;
+  }
+
+  /* CTA */
+  .cta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 28px; background: #fff; border: 1px solid var(--line);
+    border-radius: 26px; padding: 46px 48px;
+  }
+  .cta h2 { margin: 0 0 8px; }
+  .cta p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 44px; color: var(--muted); font-size: 13px; }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .flow { grid-template-columns: 1fr 1fr; padding: 38px 30px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: calc(100% - 32px); }
+    nav.links { display: none; }
+    .hero { padding-top: 60px; }
+    .grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: start; }
+    .flow { grid-template-columns: 1fr; }
+    .cta { flex-direction: column; align-items: start; padding: 34px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="brand-mark"></span>Zoov 智慧食安</a>
+    <nav class="links">
+      <a href="#capabilities">产品能力</a>
+      <a href="#solution">解决方案</a>
+      <a href="#about">关于我们</a>
+    </nav>
+    <a class="nav-cta" href="#contact">预约演示</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">从农田到餐桌 · 全链路数字化</span>
+    <h1>让每一餐的安全，<br><em>都有据可查</em></h1>
+    <p class="lede">面向学校、机关与企业食堂的智慧食安平台，把农残检测、食材溯源、留样管理、晨检自查和明厨亮灶连成一条可追溯的数据链。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">预约产品演示</a>
+      <a class="btn btn-ghost" href="#capabilities">了解产品能力</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6 大</b><span>食安业务域一体覆盖</span></div>
+      <div class="stat"><b>20+</b><span>检测与物联设备类型</span></div>
+      <div class="stat"><b>100%</b><span>关键环节留痕可追溯</span></div>
+      <div class="stat"><b>7×24</b><span>风险预警与数据看板</span></div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">CAPABILITIES</div>
+        <h2>一套平台，覆盖食安关键环节</h2>
+      </div>
+      <p class="section-desc">从采购验收到加工留样，从人员晨检到消费结算，数据自动汇聚，问题可追溯到批次与责任人。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon">检</div>
+        <h3>农残检测</h3>
+        <p>检测设备直连平台，结果自动上传、自动判定，超标即时预警并留档。</p>
+      </article>
+      <article class="card">
+        <div class="icon">溯</div>
+        <h3>食材溯源</h3>
+        <p>采购、验收、入库、出库全流程记录，扫码即可查看食材来源与流转轨迹。</p>
+      </article>
+      <article class="card">
+        <div class="icon">留</div>
+        <h3>留样管理</h3>
+        <p>留样称重、拍照、标签与台账自动生成，按餐次与菜品精准对应。</p>
+      </article>
+      <article class="card">
+        <div class="icon">晨</div>
+        <h3>晨检自查</h3>
+        <p>人员健康、设备状态与环境卫生每日自查，异常项自动建单跟踪闭环。</p>
+      </article>
+      <article class="card">
+        <div class="icon">视</div>
+        <h3>明厨亮灶</h3>
+        <p>后厨关键区域视频接入，AI 识别违规行为，家长与监管端可按权限查看。</p>
+      </article>
+      <article class="card">
+        <div class="icon">卡</div>
+        <h3>一卡通消费</h3>
+        <p>刷脸、刷卡与扫码消费统一结算，交易流水全量留痕，支持多校区对账。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="solution" class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">SOLUTION</div>
+        <h2>五个环节，串成一条可信数据链</h2>
+      </div>
+      <p class="section-desc">设备采集、平台校验、异常预警、责任到人，让每一次检查都真正落到记录上。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step" data-step="01"><b>采集</b><span>检测仪、留样称、晨检仪实时上报</span></div>
+      <div class="flow-step" data-step="02"><b>检测</b><span>自动判定结果，生成原始记录</span></div>
+      <div class="flow-step" data-step="03"><b>留样</b><span>称重拍照，标签与台账自动关联</span></div>
+      <div class="flow-step" data-step="04"><b>公示</b><span>看板、报表与监管端按权限展示</span></div>
+      <div class="flow-step" data-step="05"><b>追溯</b><span>按批次、餐次、责任人快速定位</span></div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">ABOUT</div>
+        <h2>专注食堂场景的数字化伙伴</h2>
+      </div>
+      <p class="section-desc">我们围绕食安监管与食堂运营的真实流程打磨产品，让系统真正被一线人员用起来。</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <article class="card">
+        <h3>贴近现场</h3>
+        <p>按食堂真实班次、设备与网络条件设计，弱网可离线、断电可续传，不让流程迁就系统。</p>
+      </article>
+      <article class="card">
+        <h3>数据可信</h3>
+        <p>关键操作保留原始记录与操作人，统计口径与流水口径分离，监管报表经得起核查。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="cta">
+      <div>
+        <h2>看看它如何适配你的食堂</h2>
+        <p>留下联系方式，我们会根据就餐规模、现有设备和监管要求，给出可落地的方案。</p>
+      </div>
+      <div class="hero-actions" style="margin-top:0">
+        <a class="btn btn-primary" href="mailto:contact@example.com">联系我们</a>
+        <a class="btn btn-ghost" href="#capabilities">查看能力清单</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Zoov 智慧食安 · 保留所有权利</div>
+    <div>联系方式与备案信息请在正式发布前替换</div>
+  </div>
+</footer>
+
+</body>
+</html>
